@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --color-gold: #b88e2f;
+  --color-accent: #e89f71;
+  --color-cream: #fff3e3;
+  --color-blush: #fcf8f3;
+  --color-card: #f4f5f7;
+  --color-ink: #3a3a3a;
+  --color-muted: #898989;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans text-ink antialiased; }
+  button { cursor: pointer; }
+  section { scroll-margin-top: 100px; }
+}
