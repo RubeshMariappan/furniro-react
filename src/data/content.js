@@ -15,18 +15,6 @@ export const ranges = [
   { id: 'bedroom', title: 'Bedroom', image: img('range-bedroom') },
 ]
 
-export const products = [
-  { id: 1, name: 'Syltherine', desc: 'Stylish cafe chair', price: 2500000, oldPrice: 3500000, badge: '-30%', image: img('syltherine') },
-  { id: 2, name: 'Leviosa', desc: 'Stylish cafe chair', price: 2500000, image: img('leviosa') },
-  { id: 3, name: 'Lolito', desc: 'Luxury big sofa', price: 7000000, oldPrice: 14000000, badge: '-50%', image: img('lolito') },
-  { id: 4, name: 'Respira', desc: 'Outdoor bar table and stool', price: 500000, badge: 'New', image: img('respira') },
-  // Items 5-8 are placeholders, revealed by "Show More".
-  { id: 5, name: 'Grifo', desc: 'Night lamp', price: 1500000, image: img('gal-dining') },
-  { id: 6, name: 'Muggo', desc: 'Small vase', price: 150000, badge: 'New', image: img('gal-frame') },
-  { id: 7, name: 'Pingky', desc: 'Cute bed set', price: 7000000, oldPrice: 14000000, badge: '-50%', image: img('gal-bedroom') },
-  { id: 8, name: 'Potty', desc: 'Minimalist flower pot', price: 500000, badge: 'New', image: img('tip-working') },
-]
-
 export const rooms = [
   { id: 1, category: 'Bed Room', title: 'Inner Peace', image: img('gal-bedroom') },
   { id: 2, category: 'Dining', title: 'Warm Table', image: img('gal-dining') },

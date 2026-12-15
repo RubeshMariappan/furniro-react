@@ -11,7 +11,7 @@
 
 [Live Demo](https://YOUR-PROJECT.vercel.app) · [Features](#features) · [Getting Started](#getting-started) · [Structure](#project-structure)
 
-<img src="src/screenshots/desktop.jpg" alt="Furniro home page on desktop" width="100%">
+<img src="docs/screenshots/desktop.jpg" alt="Furniro home page on desktop" width="100%">
 
 </div>
 
@@ -19,24 +19,24 @@
 
 - **Hero banner** with a "New Arrival" call-to-action card
 - **Browse The Range** category cards for Dining, Living and Bedroom
-- **Product grid** with discount badges, hover actions and Show More / Show Less
+- **Product grid loaded from the [DummyJSON furniture API](https://dummyjson.com/products/category/furniture)**, with loading skeletons, error retry, discount badges, hover actions and Show More / Show Less
 - **Cart and wishlist counters** that update in the navbar
 - **Room inspiration** and **Tips & Tricks** carousels
 - **Photo collage** for `#FurniroFurniture`
 - **Mobile menu**, search bar and newsletter form
 
-> This is a front-end demo. There is no backend, so the cart and wishlist reset on refresh, and the newsletter form does not send data.
+> Products come from a public API. Everything else (categories, tips, gallery) is static content. There is no backend of our own, so the cart and wishlist reset on refresh, and the newsletter form does not send data.
 
 ## Screenshots
 
 ### Mobile
 
-<img src="src/screenshots/mobile.jpg" alt="Hero, products and footer on a mobile screen" width="100%">
+<img src="docs/screenshots/mobile.jpg" alt="Hero, products and footer on a mobile screen" width="100%">
 
 <details>
 <summary><b>Full desktop page</b> (click to expand)</summary>
 <br>
-<img src="src/screenshots/full-page.jpg" alt="Full Furniro page on desktop" width="100%">
+<img src="docs/screenshots/full-page.jpg" alt="Full Furniro page on desktop" width="100%">
 </details>
 
 ## Tech Stack
@@ -48,6 +48,7 @@
 | Styling    | Tailwind CSS    |
 | Icons      | React Icons     |
 | Font       | Poppins         |
+| Data       | DummyJSON API via `fetch` |
 
 ## Getting Started
 
@@ -74,7 +75,8 @@ Then open <http://localhost:5173>.
 src/
 ├── App.jsx                 # Page composition, cart and wishlist state
 ├── data/content.js         # Content arrays for links, cards and slides
-├── hooks/useCarousel.js    # Shared carousel logic
+├── api/products.js         # fetch + mapping of API data to card props
+├── hooks/                  # useCarousel, useProducts (loading/error state)
 └── components/
     ├── layout/             # Navbar, Footer, FooterColumn, Newsletter
     ├── sections/           # Hero, BrowseRange, Products,
@@ -88,9 +90,17 @@ src/
 - **Reusable components** that receive data through props
 - **Dynamic rendering** of repeated items with `.map()`
 - **`useState`** for the cart, wishlist, menu, search, product list and form
-- **`useEffect`** to close the menu and search with the Escape key
+- **`useEffect`** to fetch products (with abort on unmount) and to close the menu with Escape
 - **Custom hook** (`useCarousel`) shared by both carousels
 
 ## Responsive Design
 
 Styles are written mobile-first with Tailwind breakpoints (`sm`, `md`, `lg`, `xl`). The layout was checked from 320px to 1440px wide.
+
+## Notes
+
+Images in `public/images` were cropped from the design screenshot, so some look soft on large screens. Replace them with Figma exports, using the same filenames, for sharper results.
+
+## Author
+
+**Rubesh** · [@rubeshmariappan](https://github.com/rubeshmariappan)

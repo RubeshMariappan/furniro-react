@@ -40,7 +40,7 @@ export default function ProductCard({ product, liked, onAddToCart, onToggleLike 
       onMouseLeave={() => setOpen(false)}
     >
       <div className="relative aspect-[285/301] overflow-hidden">
-        <img src={image} alt={name} className="size-full object-cover" />
+        <img src={image} alt={name} loading="lazy" className="size-full object-cover" />
         {badge && (
           <span
             className={`absolute top-3 right-3 grid size-9 place-items-center rounded-full text-xs font-medium text-white md:top-6 md:right-6 md:size-12 md:text-base ${badge === 'New' ? 'bg-[#2ec1ac]' : 'bg-[#e97171]'}`}
@@ -51,7 +51,7 @@ export default function ProductCard({ product, liked, onAddToCart, onToggleLike 
       </div>
 
       <div className="flex flex-1 flex-col px-3 pt-3 pb-5 md:px-4 md:pt-4 md:pb-8">
-        <h3 className="text-lg font-semibold md:text-2xl">{name}</h3>
+        <h3 className="line-clamp-1 text-lg font-semibold md:text-2xl" title={name}>{name}</h3>
         <p className="mt-1 text-xs font-medium text-muted md:mt-2 md:text-base">{desc}</p>
         <p className="mt-auto flex flex-wrap items-center justify-between gap-x-2 pt-2">
           <span className="text-sm font-semibold md:text-xl">{formatPrice(price)}</span>
